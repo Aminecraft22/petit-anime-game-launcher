@@ -4,7 +4,13 @@
 
 [English](README.md)
 
-Launcher non ufficiale per giocare a **Petit Planet** (HoYoverse) su Linux, scritto in Rust con GTK4/libadwaita (relm4). Si ispira ad an-anime-game-launcher e ad anime-games-launcher.
+**Giocare a Petit Planet su Linux.** Launcher non ufficiale e open source che installa, aggiorna e avvia *Petit Planet* di HoYoverse con Proton, anche sulle vecchie GPU Intel integrate, dove il gioco di solito si blocca durante il caricamento.
+
+[**Scarica l'AppImage**](https://github.com/Aminecraft22/petit-anime-game-launcher/releases/latest) · [Installare](#installare) · [Segnala un problema](https://github.com/Aminecraft22/petit-anime-game-launcher/issues)
+
+![Petit Anime Game Launcher, launcher Linux per Petit Planet](docs/petit-planet-linux-launcher.jpg)
+
+Scritto in Rust con GTK4/libadwaita (relm4), si ispira ad an-anime-game-launcher e ad anime-games-launcher.
 
 Cosa fa:
 - **installa, aggiorna e ripara** il gioco con un downloader Sophon proprio: chunk zstd con doppia verifica MD5, ripresa dopo un'interruzione, riuso dei pezzi già buoni;

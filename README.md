@@ -4,7 +4,13 @@
 
 [Italiano](README.it.md)
 
-Unofficial Linux launcher for **Petit Planet** (HoYoverse), written in Rust with GTK4/libadwaita. Inspired by an-anime-game-launcher and anime-games-launcher.
+**Play Petit Planet on Linux.** An unofficial, open-source launcher that installs, updates and runs HoYoverse's *Petit Planet* with Proton, including on old Intel integrated graphics where the game normally freezes while loading.
+
+[**Download the AppImage**](https://github.com/Aminecraft22/petit-anime-game-launcher/releases/latest) · [Install](#install) · [FAQ](#faq) · [Report a problem](https://github.com/Aminecraft22/petit-anime-game-launcher/issues)
+
+![Petit Anime Game Launcher, a Linux launcher for Petit Planet, ready to play](docs/petit-planet-linux-launcher.jpg)
+
+## Features
 
 - **Installs, updates and repairs** the game from the official servers, with MD5 checks and resumable downloads.
 - **Runs** the game with Proton (dwproton recommended) through `umu-run`.
@@ -14,18 +20,42 @@ Unofficial Linux launcher for **Petit Planet** (HoYoverse), written in Rust with
 - **Help when something breaks**: GPU hang detection, logs and a system report without your user name.
 - English and Italian interface.
 
-The launcher does not modify the game files or its protection systems.
+The launcher does not modify the game files or its protection systems. Written in Rust with GTK4/libadwaita, inspired by an-anime-game-launcher and anime-games-launcher.
 
 ## Install
 
 - **AppImage** (Debian 13, Ubuntu 25.04, Fedora 42, Arch, or newer): download it from [Releases](https://github.com/Aminecraft22/petit-anime-game-launcher/releases), make it executable and run it.
 - **Arch Linux**: the `PKGBUILD` is in [`packaging/aur`](packaging/aur); run `makepkg -si` in that folder.
 
-## The Intel Gen9 problem
+The first-run setup downloads everything else (umu-run, Proton and the Intel driver if you need it).
 
-On Intel Gen9 GPUs the game freezes at the end of loading: the kernel logs a `GPU HANG` and DXVK gets `VK_ERROR_DEVICE_LOST`. The GPU error state points to the fixed depth/stencil units, not to shaders. Changing Proton, DXVK or Mesa version does not help.
+## FAQ
 
-What helps is a patched Mesa Vulkan driver ([`driver/0001-anv-gen9-stencil-fix.patch`](driver/0001-anv-gen9-stencil-fix.patch)) that never enables the *STC PMA optimization* on Gen9. The launcher passes it **only to the game** through `VK_DRIVER_FILES`; your system Mesa is untouched. Tested on a UHD 630 (Comet Lake); reports from other Gen9 GPUs are welcome. Test details are in the [Italian README](README.it.md).
+### Can I play Petit Planet on Linux?
+
+Yes. The game is officially released for Windows and macOS only, but the Windows version runs on Linux through Proton. This launcher downloads the global version from the official servers and starts it with the right settings.
+
+### Petit Planet freezes while loading (at 50% or 90%) on Intel graphics
+
+This is the Intel Gen9 GPU hang (HD/UHD 5xx–6xx: Skylake, Kaby Lake, Coffee Lake, Comet Lake). The music keeps playing, the kernel logs a `GPU HANG` and DXVK reports `VK_ERROR_DEVICE_LOST`. Changing Proton, DXVK or Mesa version did not help in our tests.
+
+What helps is a patched Mesa Vulkan driver ([`driver/0001-anv-gen9-stencil-fix.patch`](driver/0001-anv-gen9-stencil-fix.patch)) that never enables the *STC PMA optimization* on Gen9. The launcher installs it for you and passes it **only to the game** through `VK_DRIVER_FILES`; your system Mesa is untouched. Tested on a UHD 630 (Comet Lake); reports from other Gen9 GPUs are welcome. Test details are in the [Italian README](README.it.md#il-problema-delle-gpu-intel-gen9).
+
+### Petit Planet closes right after starting, with a crash in `mhypbase.dll`
+
+The game has to be started through Proton's `steam.exe`. The launcher does it for you; if you use `umu-run` by hand, set `UMU_USE_STEAM=1`.
+
+### There are black bars around the game
+
+The game may change resolution by itself when Wine FSR is turned on or off. Set the resolution again in the game, under Settings → Graphics.
+
+### Does it work on Steam Deck, or on AMD and NVIDIA GPUs?
+
+Not tested yet: so far the game has only been tested on an Intel UHD 630. If you try it, please [open an issue](https://github.com/Aminecraft22/petit-anime-game-launcher/issues) and tell us how it went.
+
+### Can I be banned for playing on Linux?
+
+We don't know of any official statement. HoYoverse does not support Linux for this game, so play at your own risk.
 
 ## Build
 
