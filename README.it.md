@@ -6,7 +6,7 @@
 
 **Giocare a Petit Planet su Linux.** Launcher non ufficiale e open source che installa, aggiorna e avvia *Petit Planet* di HoYoverse con Proton, anche sulle vecchie GPU Intel integrate, dove il gioco di solito si blocca durante il caricamento.
 
-[**Scarica l'AppImage**](https://github.com/Aminecraft22/petit-anime-game-launcher/releases/latest) · [Sito](https://aminecraft22.github.io/petit-anime-game-launcher/it/) · [Installare](#installare) · [Segnala un problema](https://github.com/Aminecraft22/petit-anime-game-launcher/issues)
+[**Scarica l'AppImage**](https://github.com/Aminecraft22/petit-anime-game-launcher/releases/latest) · [Installare](#installare) · [Segnala un problema](https://github.com/Aminecraft22/petit-anime-game-launcher/issues)
 
 ![Petit Anime Game Launcher, launcher Linux per Petit Planet](docs/petit-planet-linux-launcher.jpg)
 
