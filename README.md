@@ -33,7 +33,7 @@ The first-run setup downloads everything else (umu-run, Proton and the Intel dri
 
 ### Can I play Petit Planet on Linux?
 
-Yes. The game is officially released for Windows and macOS only, but the Windows version runs on Linux through Proton. This launcher downloads the global version from the official servers and starts it with the right settings.
+Yes. There is no official Linux version, but the Windows version runs on Linux through Proton. This launcher downloads the global version from the official servers and starts it with the right settings.
 
 ### Petit Planet freezes while loading (at 50% or 90%) on Intel graphics
 
