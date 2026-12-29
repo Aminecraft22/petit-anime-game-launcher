@@ -1,0 +1,81 @@
+From 9c9028633383c22213950a5c6ebe337511df2c3d Mon Sep 17 00:00:00 2001
+From: Aminecraft22 <Aminecraft22@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 20:02:35 +0100
+Subject: [PATCH] anv: gen9 stencil experiments for Petit Planet hang
+
+Generated-by: LLM
+---
+ src/intel/vulkan/genX_cmd_draw.c  | 22 ++++++++++++++++++++++
+ src/intel/vulkan/genX_gfx_state.c |  9 +++++++++
+ 2 files changed, 31 insertions(+)
+
+diff --git a/src/intel/vulkan/genX_cmd_draw.c b/src/intel/vulkan/genX_cmd_draw.c
+index cbaa32a..585bd89 100644
+--- a/src/intel/vulkan/genX_cmd_draw.c
++++ b/src/intel/vulkan/genX_cmd_draw.c
+@@ -22,6 +22,7 @@
+  */
+ 
+ #include <assert.h>
++#include <stdlib.h>
+ #include <stdbool.h>
+ 
+ #include "anv_private.h"
+@@ -1183,6 +1184,27 @@ cmd_buffer_pre_draw_wa(struct anv_cmd_buffer *cmd_buffer)
+    }
+ #endif
+ 
++#if GFX_VER == 9
++   static int pp_stencil_stall = -1, pp_draw_stall = -1;
++   if (pp_stencil_stall < 0) {
++      const char *v = getenv("PP_STENCIL_STALL");
++      pp_stencil_stall = v && atoi(v) != 0;
++      v = getenv("PP_DRAW_STALL");
++      pp_draw_stall = v && atoi(v) != 0;
++   }
++   if (pp_draw_stall ||
++       (pp_stencil_stall &&
++        (hw_state->wm_ds.StencilTestEnable ||
++         hw_state->wm_ds.StencilBufferWriteEnable))) {
++      genx_batch_emit_pipe_control(&cmd_buffer->batch, device->info,
++                                   cmd_buffer->state.current_pipeline,
++                                   ANV_PIPE_DEPTH_CACHE_FLUSH_BIT |
++                                   ANV_PIPE_DEPTH_STALL_BIT |
++                                   ANV_PIPE_CS_STALL_BIT |
++                                   ANV_PIPE_RENDER_TARGET_CACHE_FLUSH_BIT);
++   }
++#endif
++
+ #if GFX_VER >= 12 && GFX_VER <= 30
+    const struct brw_fs_prog_data *fs_prog_data = get_gfx_fs_prog_data(gfx);
+    enum isl_aux_usage depth_aux_usage = gfx->depth_att.aux_usage;
+diff --git a/src/intel/vulkan/genX_gfx_state.c b/src/intel/vulkan/genX_gfx_state.c
+index 043f2df..9273f4c 100644
+--- a/src/intel/vulkan/genX_gfx_state.c
++++ b/src/intel/vulkan/genX_gfx_state.c
+@@ -22,6 +22,7 @@
+  */
+ 
+ #include <assert.h>
++#include <stdlib.h>
+ #include <stdbool.h>
+ #include <string.h>
+ #include <unistd.h>
+@@ -315,6 +316,14 @@ want_stencil_pma_fix(const struct vk_dynamic_graphics_state *dyn,
+       return false;
+    assert(GFX_VER == 9);
+ 
++   static int pp_no_pma = -1;
++   if (pp_no_pma < 0) {
++      const char *v = getenv("PP_NO_STENCIL_PMA");
++      pp_no_pma = v && atoi(v) != 0;
++   }
++   if (pp_no_pma)
++      return false;
++
+    /* From the Skylake PRM Vol. 2c CACHE_MODE_1::STC PMA Optimization Enable:
+     *
+     *    Clearing this bit will force the STC cache to wait for pending
+-- 
+2.56.1
+

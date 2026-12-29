@@ -1,0 +1,15 @@
+[package]
+name = "pp-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ppl"
+path = "src/main.rs"
+
+[dependencies]
+pp-core = { path = "../pp-core" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync"] }

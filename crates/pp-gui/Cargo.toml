@@ -1,0 +1,17 @@
+[package]
+name = "pp-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "petit-anime-game-launcher"
+path = "src/main.rs"
+
+[dependencies]
+pp-core = { path = "../pp-core" }
+anyhow = "1"
+tracing = "0.1"
+image = { version = "0.25", default-features = false, features = ["webp", "png", "jpeg"] }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "sync", "time"] }
+relm4 = { version = "0.11", features = ["libadwaita", "gnome_47"] }
