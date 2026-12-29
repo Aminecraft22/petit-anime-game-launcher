@@ -1,5 +1,7 @@
 # Petit Anime Game Launcher
 
+<img src="assets/icons/hicolor/256x256/apps/io.github.aminecraft22.PetitAnimeGameLauncher.png" width="160" alt="">
+
 [English](README.md)
 
 Launcher non ufficiale per giocare a **Petit Planet** (HoYoverse) su Linux, scritto in Rust con GTK4/libadwaita (relm4). Si ispira ad an-anime-game-launcher e ad anime-games-launcher.
@@ -56,6 +58,7 @@ cargo build --release
 install -Dm755 target/release/petit-anime-game-launcher ~/.local/bin/
 install -Dm755 target/release/ppl ~/.local/bin/
 install -Dm644 assets/io.github.aminecraft22.PetitAnimeGameLauncher.desktop ~/.local/share/applications/
+cp -r assets/icons/hicolor ~/.local/share/icons/
 ```
 
 Driver patchato, solo per GPU Intel Gen9. Di solito non serve compilarlo: il launcher scarica quello precompilato dalle Release di GitHub e ne controlla lo SHA-256. Per compilarlo da sé:
@@ -87,4 +90,4 @@ Configurazione: `~/.config/petit-anime-game-launcher/config.toml`. Dati: `~/.loc
 
 GPL-3.0-or-later. Il driver Intel precompilato deriva da Mesa (licenza MIT); la patch è in `driver/`.
 
-Progetto non ufficiale, non affiliato a HoYoverse. Petit Planet è un marchio di HoYoverse. L'uso su Linux non è supportato dallo sviluppatore del gioco: usalo a tuo rischio.
+Progetto non ufficiale, non affiliato a HoYoverse. Petit Planet e i suoi personaggi sono di HoYoverse; l'icona è una fan art. L'uso su Linux non è supportato dallo sviluppatore del gioco: usalo a tuo rischio.

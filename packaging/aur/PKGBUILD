@@ -40,5 +40,8 @@ package() {
   local id=io.github.aminecraft22.PetitAnimeGameLauncher
   install -Dm755 target/release/petit-anime-game-launcher target/release/ppl -t "$pkgdir/usr/bin/"
   install -Dm644 "assets/$id.desktop" -t "$pkgdir/usr/share/applications/"
-  install -Dm644 "assets/icons/$id.svg" -t "$pkgdir/usr/share/icons/hicolor/scalable/apps/"
+  local size
+  for size in 32 48 64 128 256 512; do
+    install -Dm644 "assets/icons/hicolor/${size}x$size/apps/$id.png" -t "$pkgdir/usr/share/icons/hicolor/${size}x$size/apps/"
+  done
 }

@@ -79,8 +79,8 @@ const EN: &[(&str, &str)] = &[
         "Unofficial launcher to play Petit Planet on Linux.",
     ),
     (
-        "Petit Planet è un marchio di HoYoverse. Questo launcher non è affiliato a HoYoverse. La grafica del gioco viene scaricata dalle API ufficiali di HoYoPlay e non è distribuita con il launcher.",
-        "Petit Planet is a trademark of HoYoverse. This launcher is not affiliated with HoYoverse. Game artwork is downloaded from the official HoYoPlay API and is not distributed with the launcher.",
+        "Petit Planet e i suoi personaggi sono di HoYoverse. Questo launcher non è affiliato a HoYoverse. L'icona è una fan art. La grafica del gioco viene scaricata dalle API ufficiali di HoYoPlay e non è distribuita con il launcher.",
+        "Petit Planet and its characters belong to HoYoverse. This launcher is not affiliated with HoYoverse. The icon is fan art. Game artwork is downloaded from the official HoYoPlay API and is not distributed with the launcher.",
     ),
     // Impostazioni
     ("Generale", "General"),
@@ -220,7 +220,6 @@ const EN: &[(&str, &str)] = &[
     ("Ogni lingua occupa qualche GB. Si possono cambiare dopo nelle impostazioni.", "Each language takes a few GB. You can change them later in settings."),
     ("Per giocare con più account HoYoverse: il launcher conserva il login di ciascuno e lo ripristina. Cambia account solo a gioco chiuso.", "To play with several HoYoverse accounts: the launcher keeps each login and restores it. Switch accounts only while the game is closed."),
     ("Petit Anime Game Launcher installa, aggiorna e avvia Petit Planet su Linux con Proton. In due passi scegliamo dove installare il gioco e scarichiamo quello che serve.", "Petit Anime Game Launcher installs, updates and runs Petit Planet on Linux with Proton. In two steps we pick where to install the game and download what is needed."),
-    ("Petit Planet è un marchio di HoYoverse. Questo launcher non è affiliato a HoYoverse. La grafica del gioco viene scaricata dalle API ufficiali di HoYoPlay e non è distribuita con il launcher.", "Petit Planet is a trademark of HoYoverse. This launcher is not affiliated with HoYoverse. Game artwork is downloaded from the official HoYoPlay APIs and is not distributed with the launcher."),
     ("Preparo i componenti…", "Preparing components…"),
     ("Rilevata {}: il launcher scaricherà anche il driver patchato che evita il blocco del gioco sulle GPU Intel Gen9.", "Detected {}: the launcher will also download the patched driver that stops the game from freezing on Intel Gen9 GPUs."),
     ("Rimuovere l'account {}?", "Remove account {}?"),

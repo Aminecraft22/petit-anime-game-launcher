@@ -476,7 +476,7 @@ fn show_about(root: &adw::ApplicationWindow, cfg: &Config) {
         "Petit Planet",
         Some("© HoYoverse"),
         gtk::License::Custom,
-        Some(tr("Petit Planet è un marchio di HoYoverse. Questo launcher non è affiliato a HoYoverse. La grafica del gioco viene scaricata dalle API ufficiali di HoYoPlay e non è distribuita con il launcher.")),
+        Some(tr("Petit Planet e i suoi personaggi sono di HoYoverse. Questo launcher non è affiliato a HoYoverse. L'icona è una fan art. La grafica del gioco viene scaricata dalle API ufficiali di HoYoPlay e non è distribuita con il launcher.")),
     );
     about.present(Some(root));
 }
@@ -942,19 +942,19 @@ impl Component for App {
     }
 }
 
-/// Icona dell'app incorporata: chi non ha installato il file .svg (per
+/// Icona dell'app incorporata: chi non ha installato i file delle icone (per
 /// esempio chi avvia il binario scaricato) la vede comunque.
 fn register_icon() {
-    const SVG: &[u8] = include_bytes!("../../../assets/icons/io.github.aminecraft22.PetitAnimeGameLauncher.svg");
+    const PNG: &[u8] = include_bytes!("../../../assets/icons/hicolor/256x256/apps/io.github.aminecraft22.PetitAnimeGameLauncher.png");
     let Some(display) = gtk::gdk::Display::default() else { return };
     let theme = gtk::IconTheme::for_display(&display);
     if theme.has_icon(APP_ID) {
         return;
     }
     let base = paths::cache_dir().join("icons");
-    let dir = base.join("hicolor/scalable/apps");
-    let file = dir.join(format!("{APP_ID}.svg"));
-    if std::fs::create_dir_all(&dir).is_ok() && std::fs::write(&file, SVG).is_ok() {
+    let dir = base.join("hicolor/256x256/apps");
+    let file = dir.join(format!("{APP_ID}.png"));
+    if std::fs::create_dir_all(&dir).is_ok() && std::fs::write(&file, PNG).is_ok() {
         theme.add_search_path(&base);
     }
 }

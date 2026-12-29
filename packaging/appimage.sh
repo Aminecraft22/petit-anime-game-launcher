@@ -18,7 +18,8 @@ mkdir -p "$ROOT/dist"
   --executable "$ROOT/target/release/petit-anime-game-launcher" \
   --executable "$ROOT/target/release/ppl" \
   --desktop-file "$ROOT/assets/$ID.desktop" \
-  --icon-file "$ROOT/assets/icons/$ID.svg" \
+  --icon-file "$ROOT/assets/icons/hicolor/512x512/apps/$ID.png" \
+  --icon-file "$ROOT/assets/icons/hicolor/128x128/apps/$ID.png" \
   --plugin gtk --plugin gstreamer
 
 # Il plugin GTK forza tema e X11: libadwaita ha il suo tema e gira su Wayland.
