@@ -1,4 +1,4 @@
-# Petit Anime Game Launcher
+# Petit Anime Game Launcher: Petit Planet su Linux
 
 <img src="assets/icons/hicolor/256x256/apps/io.github.aminecraft22.PetitAnimeGameLauncher.png" width="160" alt="">
 
