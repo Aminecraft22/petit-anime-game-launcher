@@ -31,18 +31,36 @@ if ! git rev-parse -q --verify pp-gen9-fix >/dev/null; then
 fi
 git switch -q pp-gen9-fix
 
+OPTS=(
+  --prefix=/usr --sysconfdir=/etc --buildtype=release -Dstrip=true
+  -Dvulkan-drivers=intel -Dgallium-drivers= -Dplatforms=x11,wayland
+  -Dopengl=false -Dgles1=disabled -Dgles2=disabled -Degl=disabled -Dglx=disabled
+  -Dintel-rt=disabled -Dtools= -Dvideo-codecs= -Dbuild-tests=false
+  -Dintel-elk=false -Dvulkan-layers= -Ddisplay-info=disabled
+)
+
+# Passo 1: driver completo più gli strumenti mesa_clc e vtn_bindgen2.
 if [ ! -d ../build ]; then
-  meson setup ../build \
-    --prefix=/usr --sysconfdir=/etc --buildtype=release -Dstrip=true \
-    -Dvulkan-drivers=intel -Dgallium-drivers= -Dplatforms=x11,wayland \
-    -Dopengl=false -Dgles1=disabled -Dgles2=disabled -Degl=disabled -Dglx=disabled \
-    -Dintel-rt=disabled -Dtools= -Ddisplay-info=disabled -Dvideo-codecs= -Dbuild-tests=false \
-    -Dintel-elk=false -Dvulkan-layers=
+  meson setup ../build "${OPTS[@]}"
 fi
-
 nice -n 10 ninja -C ../build src/intel/vulkan/libvulkan_intel.so
-
 LIB="$WORK/build/src/intel/vulkan/libvulkan_intel.so"
+
+# Passo 2 (PORTABLE=1, per le Release): senza libSPIRV-Tools, che molte
+# distribuzioni non installano, riusando gli strumenti del passo 1.
+if [ "${PORTABLE:-0}" = 1 ]; then
+  mkdir -p "$WORK/tools-bin"
+  for t in mesa_clc vtn_bindgen2; do
+    ln -sf "$(find "$WORK/build" -name "$t" -type f -perm -u+x | head -n 1)" "$WORK/tools-bin/$t"
+  done
+  export PATH="$WORK/tools-bin:$PATH"
+  if [ ! -d ../build-release ]; then
+    meson setup ../build-release "${OPTS[@]}" -Dllvm=disabled -Dspirv-tools=disabled \
+      -Dmesa-clc=system -Dprecomp-compiler=system
+  fi
+  nice -n 10 ninja -C ../build-release src/intel/vulkan/libvulkan_intel.so
+  LIB="$WORK/build-release/src/intel/vulkan/libvulkan_intel.so"
+fi
 echo "Driver compilato: $LIB"
 
 if command -v ppl >/dev/null; then

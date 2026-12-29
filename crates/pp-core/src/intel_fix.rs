@@ -324,7 +324,7 @@ fn find_extracted_files(temp_dir: &Path) -> Result<(PathBuf, Option<PathBuf>)> {
                     libs.push(p);
                 } else if name == VERSION_FILE {
                     versions.push(p);
-                } else {
+                } else if name != "LICENSE" {
                     bail!(
                         "archivio driver non valido: file imprevisto ({})",
                         name.to_string_lossy()
