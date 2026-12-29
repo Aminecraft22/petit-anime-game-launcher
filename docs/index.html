@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Petit Planet on Linux | Petit Anime Game Launcher</title>
+<meta name="description" content="Free, open-source launcher to play Petit Planet on Linux with Proton. Installs and updates the game, and fixes the freeze on old Intel graphics.">
+<link rel="canonical" href="https://aminecraft22.github.io/petit-anime-game-launcher/">
+<link rel="alternate" hreflang="en" href="https://aminecraft22.github.io/petit-anime-game-launcher/">
+<link rel="alternate" hreflang="it" href="https://aminecraft22.github.io/petit-anime-game-launcher/it/">
+<link rel="alternate" hreflang="x-default" href="https://aminecraft22.github.io/petit-anime-game-launcher/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Petit Anime Game Launcher">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Play Petit Planet on Linux">
+<meta property="og:description" content="Free, open-source launcher to play Petit Planet on Linux with Proton. Installs and updates the game, and fixes the freeze on old Intel graphics.">
+<meta property="og:url" content="https://aminecraft22.github.io/petit-anime-game-launcher/">
+<meta property="og:image" content="https://aminecraft22.github.io/petit-anime-game-launcher/img/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The launcher window: Petit Planet artwork, official news and a golden Play button">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3a75">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Petit Anime Game Launcher", "applicationCategory": "GameApplication", "operatingSystem": "Linux", "softwareVersion": "0.1.0", "description": "Free, open-source launcher to play Petit Planet on Linux with Proton. Installs and updates the game, and fixes the freeze on old Intel graphics.", "url": "https://aminecraft22.github.io/petit-anime-game-launcher/", "inLanguage": "en", "image": "https://aminecraft22.github.io/petit-anime-game-launcher/img/social.jpg", "downloadUrl": "https://github.com/Aminecraft22/petit-anime-game-launcher/releases/latest", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "sameAs": "https://github.com/Aminecraft22/petit-anime-game-launcher"}</script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav>
+<a class="brand" href="./"><img src="img/favicon.png" width="32" height="32" alt="">Petit Anime Game Launcher</a>
+<a href="#install">Install</a>
+<a href="#intel">Intel fix</a>
+<a href="#faq">FAQ</a>
+<a href="it/" hreflang="it" lang="it">Italiano</a>
+</nav>
+<div class="hero">
+<div>
+<h1>Play <span class="name">Petit Planet</span> on Linux</h1>
+<p>A free, open-source launcher that installs, updates and runs HoYoverse’s cosy planet game with Proton. It also fixes the loading freeze on old Intel graphics.</p>
+<div class="actions"><a class="play" href="https://github.com/Aminecraft22/petit-anime-game-launcher/releases/latest">Download the AppImage</a><a href="https://github.com/Aminecraft22/petit-anime-game-launcher">Source code on GitHub</a></div>
+<p class="note">Version 0.1.0, 45 MB. The game itself needs about 15 GB. Unofficial, not affiliated with HoYoverse.</p>
+</div>
+<img class="mascot" src="img/mascot.webp" width="480" height="480" alt="">
+</div>
+<img class="shot" src="img/launcher.webp" srcset="img/launcher-720.webp 720w, img/launcher.webp 1280w" sizes="(max-width: 70rem) 95vw, 1088px" width="1280" height="720" fetchpriority="high" alt="The launcher window: Petit Planet artwork, official news and a golden Play button">
+</div>
+</header>
+<main>
+<section class="wrap">
+<h2>What it takes care of</h2>
+<ul class="feats">
+<li><h3>Installing and updating</h3><p>Downloads the game from the official servers, resumes after an interruption and repairs damaged files.</p></li>
+<li><h3>Proton, already set up</h3><p>The first-run setup downloads umu-run and Proton, then starts the game with the right settings.</p></li>
+<li><h3>Several accounts</h3><p>Save each login and switch between them without typing everything again.</p></li>
+<li><h3>Display and performance</h3><p>Wine FSR, Gamescope, GameMode and MangoHud are one switch away.</p></li>
+<li><h3>Clear answers when it breaks</h3><p>It detects GPU hangs, keeps logs and prepares a report without your user name.</p></li>
+<li><h3>English and Italian</h3><p>The launcher, the official news and the artwork follow the language you choose.</p></li>
+</ul>
+</section>
+<div class="fix" id="intel">
+<div class="wrap">
+<h2>Petit Planet freezes while loading on Intel graphics?</h2>
+<p>On Intel Gen9 graphics (HD and UHD 5xx to 6xx: Skylake, Kaby Lake, Coffee Lake, Comet Lake) the game stops at 50% or 90% while the music keeps playing. The kernel logs a <code>GPU HANG</code> and DXVK reports <code>VK_ERROR_DEVICE_LOST</code>.</p>
+<p>The launcher installs a patched Mesa Vulkan driver that avoids it. Only the game uses it: your system drivers stay as they are.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Tested on a UHD 630, Mesa 26.3.2</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>Patched driver, optimization off</td><td class="ok">Enters the world, no hang</td></tr>
+<tr><td>Same driver, optimization left on</td><td class="bad">GPU hang at the end of loading</td></tr>
+</tbody></table></div>
+<p>The patch and the build script are <a href="https://github.com/Aminecraft22/petit-anime-game-launcher/tree/main/driver">in the repository</a>.</p>
+</div>
+</div>
+<section class="wrap" id="install">
+<h2>Install it</h2>
+<ol>
+<li>Download the AppImage from the <a href="https://github.com/Aminecraft22/petit-anime-game-launcher/releases/latest">latest release</a>. It runs on Debian 13, Ubuntu 25.04, Fedora 42, Arch and newer.</li>
+<li>Make it executable, in its file properties or with <code>chmod +x</code>, and open it.</li>
+<li>Follow the setup: choose the game folder and the voice languages. The launcher downloads the rest.</li>
+</ol>
+<p>On Arch Linux you can build the package instead:</p>
+<pre tabindex="0"><code>git clone https://github.com/Aminecraft22/petit-anime-game-launcher
+cd petit-anime-game-launcher/packaging/aur
+makepkg -si</code></pre>
+</section>
+<section class="wrap" id="faq">
+<h2>Questions</h2>
+<div class="faq">
+<div><h3>Can I play Petit Planet on Linux?</h3><p>Yes. There is no official Linux version, but the Windows version runs through Proton. This launcher uses the global version of the game.</p></div>
+<div><h3>Petit Planet closes right after starting, with a crash in mhypbase.dll</h3><p>The game has to start through Proton’s <code>steam.exe</code>. The launcher does it for you. If you use <code>umu-run</code> by hand, set <code>UMU_USE_STEAM=1</code>.</p></div>
+<div><h3>There are black bars around the game</h3><p>The game may change resolution by itself when Wine FSR is turned on or off. Set the resolution again in the game, under Settings, Graphics.</p></div>
+<div><h3>Does it work on Steam Deck, AMD or NVIDIA?</h3><p>It has not been tested there yet. So far the game has been tested on one PC, with an Intel UHD 630. If you try it, <a href="https://github.com/Aminecraft22/petit-anime-game-launcher/issues">tell us how it went</a>.</p></div>
+<div><h3>Can I be banned for playing on Linux?</h3><p>We don’t know of any official statement. HoYoverse does not support Linux for this game, so play at your own risk.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><p>Petit Planet and its characters belong to HoYoverse. This is an unofficial fan project, not affiliated with HoYoverse; the icon is fan art. The launcher does not modify the game files.</p><p><a href="https://github.com/Aminecraft22/petit-anime-game-launcher/issues">Report a problem</a> · <a href="https://github.com/Aminecraft22/petit-anime-game-launcher/blob/main/LICENSE">GPL-3.0 licence</a></p></div></footer>
+</body>
+</html>
