@@ -757,7 +757,7 @@ fn launch_page(cfg: &Config, sender: &ComponentSender<App>) -> adw::PreferencesP
     let display = adw::PreferencesGroup::builder().title(tr("Schermo")).build();
     let fsr = adw::ExpanderRow::builder()
         .title("FSR")
-        .subtitle(tr("Ingrandisce il gioco alla risoluzione dello schermo con AMD FSR 1. Scegli nel gioco una risoluzione più bassa, a schermo intero senza bordi. Se compaiono bande nere, reimposta nel gioco una risoluzione con le proporzioni dello schermo (es. 1280×720). Serve dwproton o GE-Proton."))
+        .subtitle(tr("Ingrandisce il gioco alla risoluzione dello schermo con AMD FSR 1. Scegli nel gioco una risoluzione più bassa, a schermo intero senza bordi. Ogni volta che accendi o spegni FSR il gioco può cambiare risoluzione da solo: se compaiono bande nere, reimpostala nel gioco (es. 1280×720). Serve dwproton o GE-Proton."))
         .show_enable_switch(true)
         .enable_expansion(cfg.fsr)
         .build();
