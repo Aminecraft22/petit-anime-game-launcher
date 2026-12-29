@@ -1,0 +1,27 @@
+pkgbase = petit-anime-game-launcher
+	pkgdesc = Unofficial Linux launcher for Petit Planet, with a fix for old Intel integrated GPUs
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Aminecraft22/petit-anime-game-launcher
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = gtk4
+	depends = libadwaita
+	depends = glib2
+	depends = glibc
+	depends = libgcc
+	depends = tar
+	depends = zstd
+	depends = xdg-utils
+	depends = hicolor-icon-theme
+	optdepends = umu-launcher: use the system umu-run instead of the one downloaded by the launcher
+	optdepends = gst-plugins-good: animated background
+	optdepends = gamescope: run the game inside gamescope
+	optdepends = gamemode: GameMode support
+	optdepends = mangohud: performance overlay
+	options = !lto
+	source = petit-anime-game-launcher-0.1.0.tar.gz::https://github.com/Aminecraft22/petit-anime-game-launcher/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = da836d64a093a739da5b59f795bf369e80716f27520c39cf6dccfb3879eb0ca6
+
+pkgname = petit-anime-game-launcher

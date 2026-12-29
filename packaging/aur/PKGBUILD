@@ -14,7 +14,7 @@ optdepends=('umu-launcher: use the system umu-run instead of the one downloaded 
             'gamemode: GameMode support'
             'mangohud: performance overlay')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('da836d64a093a739da5b59f795bf369e80716f27520c39cf6dccfb3879eb0ca6')
 options=('!lto')
 
 prepare() {
